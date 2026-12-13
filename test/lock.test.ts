@@ -46,6 +46,15 @@ describe("Lock", () => {
       expect(content.heartbeat).toBeDefined();
     });
 
+    test("creates the parent directory when missing", async () => {
+      const nestedPath = join(tempDir, "nested", "pigram", "lock.json");
+
+      expect(await tryAcquireLock(nestedPath, "tokenhash123")).toEqual({ acquired: true });
+
+      const content = JSON.parse(await readFile(nestedPath, "utf8"));
+      expect(content.pid).toBe(process.pid);
+    });
+
     test.each([
       "{",
       "null",

@@ -7,7 +7,8 @@
  *
  * @see docs/adr/0004-poller-lock.md
  */
-import { writeFile, readFile, unlink } from "node:fs/promises";
+import { mkdir, writeFile, readFile, unlink } from "node:fs/promises";
+import { dirname } from "node:path";
 import { Type, type Static } from "@sinclair/typebox";
 import { Value } from "@sinclair/typebox/value";
 
@@ -66,6 +67,10 @@ export async function tryAcquireLock(
   tokenHash: string,
 ): Promise<LockResult> {
   const now = new Date().toISOString();
+
+  // The lock lives in the scope's tmp/pigram directory, which may not exist
+  // yet on a fresh machine: the exclusive write below would fail with ENOENT.
+  await mkdir(dirname(lockPath), { recursive: true });
 
   const payload: LockInfo = {
     pid: process.pid,
