@@ -1,6 +1,6 @@
 {
   "name": "@jetmiky/pigram",
-  "version": "0.2.15",
+  "version": "0.2.16",
   "description": "Clean, session-local Telegram bridge for the pi coding agent — chat with pi from your phone with rich text, streaming previews, file attachments, and native inline-keyboard dialogs.",
   "type": "module",
   "license": "MIT",
@@ -39,6 +39,7 @@
   },
   "scripts": {
     "build": "bun build src/index.ts --target node --format esm --outdir dist --external @earendil-works/pi-ai --external @earendil-works/pi-agent-core --external @earendil-works/pi-coding-agent --external @sinclair/typebox --external marked && tsc --emitDeclarationOnly",
+    "prepack": "bun run build",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "test": "bun test",
